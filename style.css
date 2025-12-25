@@ -1,0 +1,249 @@
+/* Basic Setup */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: #ffffff;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #333;
+}
+
+.main-container {
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 800px;
+}
+
+/* --- Section Intro (Cadeau) --- */
+.intro-section {
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.intro-section.fade-out {
+    opacity: 0;
+    transform: scale(1.1);
+    pointer-events: none;
+    position: absolute; /* Remove from flow after fade */
+}
+
+/* CSS Gift Box */
+.gift-container {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 40px;
+    position: relative;
+    cursor: pointer;
+    perspective: 1000px;
+    transition: transform 0.3s ease;
+}
+
+.gift-container:hover {
+    transform: rotate(5deg) scale(1.05);
+}
+
+.gift-box {
+    width: 100%;
+    height: 100%;
+    background: #d32f2f; /* Premium Red */
+    position: relative;
+    border-radius: 4px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Ribbon Vertical */
+.gift-box::before {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 100%;
+    background: #FFD700; /* Gold */
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 5px rgba(0,0,0,0.1);
+}
+
+/* Lid */
+.gift-lid {
+    position: absolute;
+    width: 110%;
+    height: 40px;
+    background: #b71c1c; /* Darker Red */
+    top: -20px;
+    left: -5%;
+    border-radius: 4px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    z-index: 2;
+}
+
+/* Ribbon on Lid */
+.gift-lid::before {
+    content: '';
+    position: absolute;
+    width: 30px;
+    height: 100%;
+    background: #FFD700;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* The Bow */
+.gift-bow {
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 60px;
+}
+
+.gift-bow::before, .gift-bow::after {
+    content: '';
+    position: absolute;
+    width: 50%;
+    height: 100%;
+    background: radial-gradient(circle at center, #FFD700 0%, #FDB931 100%);
+    border-radius: 50% 50% 0 0;
+    top: 0;
+}
+
+.gift-bow::before {
+    left: 0;
+    transform: rotate(-30deg);
+}
+
+.gift-bow::after {
+    right: 0;
+    transform: rotate(30deg);
+}
+
+/* Input Area */
+.input-wrapper {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+input[type="password"] {
+    padding: 12px 20px;
+    font-size: 1.1rem;
+    border: 2px solid #eee;
+    border-radius: 30px;
+    outline: none;
+    transition: all 0.3s;
+    font-family: inherit;
+    width: 200px;
+    text-align: center;
+}
+
+input[type="password"]:focus {
+    border-color: #d32f2f;
+    box-shadow: 0 0 0 4px rgba(211, 47, 47, 0.1);
+}
+
+button {
+    padding: 0 25px;
+    background: #d32f2f;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(211, 47, 47, 0.3);
+}
+
+.error-msg {
+    color: #d32f2f;
+    margin-top: 10px;
+    height: 20px;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+/* --- Section Célébration --- */
+.celebration-section {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    opacity: 1;
+    transition: opacity 1s ease-in;
+}
+
+.celebration-section.hidden {
+    opacity: 0;
+    pointer-events: none;
+    display: none; /* Hide mostly to avoid scrollbars/layoutshift, but opacity does logic */
+}
+
+.images-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    perspective: 1000px;
+}
+
+.reveal-img {
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+    max-height: 400px;
+    max-width: 45%;
+    object-fit: cover;
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+    transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.reveal-img.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.birthday-text {
+    font-size: 3rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, #d32f2f, #ff6f00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: textFadeIn 1s 0.5s forwards ease-out;
+}
+
+@keyframes textFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}

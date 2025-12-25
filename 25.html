@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyeux Anniversaire !</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="main-container">
+        <!-- Section Cadeau et Mot de Passe -->
+        <div id="intro-section" class="intro-section">
+            <div class="gift-container" id="gift-box">
+                <div class="gift-box">
+                    <div class="gift-lid">
+                        <div class="gift-bow"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-wrapper">
+                <input type="password" id="password-input" placeholder="Mot de passe" />
+                <button id="submit-btn">→</button>
+            </div>
+            <p id="error-msg" class="error-msg"></p>
+        </div>
+
+        <!-- Section Célébration (Cachée au début) -->
+        <div id="celebration-section" class="celebration-section hidden">
+            <div class="images-wrapper">
+                <img src="sport_car_ducoup.jpeg" alt="Voiture de sport" class="reveal-img main-car">
+                <img src="gmk_avis.png" alt="Avis GMK" class="reveal-img side-img hidden" id="gmk-img">
+            </div>
+            <h1 class="birthday-text">Joyeux Noël la Reus prime !</h1>
+        </div>
+    </div>
+
+    <audio id="hkm-audio" src="gmk.mp3"></audio>
+    <canvas id="confetti-canvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
